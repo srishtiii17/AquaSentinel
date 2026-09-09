@@ -53,7 +53,12 @@ def _check(path: str, required: bool = True):
     exists = os.path.exists(path)
     if required and not exists:
         print(f"[Manifest WARNING] Expected file missing: {path}", flush=True)
-    return {"path": os.path.relpath(path, _BASE_DIR), "exists": exists}
+    # Always emit forward-slash paths in the manifest, regardless of what
+    # OS generated it -- os.path.relpath() returns backslashes on Windows,
+    # which silently breaks path-joining on whoever's machine (D1-B, CI,
+    # a teammate) doesn't happen to also be on Windows.
+    rel_path = os.path.relpath(path, _BASE_DIR).replace(os.sep, "/")
+    return {"path": rel_path, "exists": exists}
 
 
 def build_manifest(dam_id: str) -> dict:
@@ -104,7 +109,7 @@ def build_manifest(dam_id: str) -> dict:
         "sim_options": _load_sim_options(),
         "schema_path": os.path.relpath(
             os.path.join(_BASE_DIR, "schema", "simulate_v1_schema.json"), _BASE_DIR
-        ),
+        ).replace(os.sep, "/"),
     }
 
     all_optional_present = all(

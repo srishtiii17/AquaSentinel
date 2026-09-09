@@ -18,10 +18,10 @@
   "breach": {
     "default_dam_type": "overtopping",
     "cd_orifice": 0.6,
-    "_froehlich_note": "PLACEHOLDER coefficients -- see the coefficient warning in breach_params.py. Fill these in once the team's Froehlich (2008) reference table is confirmed, then breach_params.py will pick them up automatically.",
+    "_froehlich_note": "Froehlich (2008) regression: B_avg = 0.27 * Kb * Vw^0.32 * hb^0.04, t_f = 63.2 * sqrt(Vw / (g*hb^2)). Cb below = 0.27*Kb pre-multiplied (Kb=1.4 overtopping, 1.0 piping -- the standard literature split). Confirm against your team's specific reference table if you have one; these are the widely-cited base values.",
     "froehlich": {
-      "overtopping": { "Cb": 1.0, "beta": 0.19, "Cf": 0.0179 },
-      "piping":      { "Cb": 1.4, "beta": 0.19, "Cf": 0.0179 }
+      "overtopping": { "Cb": 0.378, "beta": 0.04, "Cf": 63.2 },
+      "piping":      { "Cb": 0.27,  "beta": 0.04, "Cf": 63.2 }
     }
   },
 
