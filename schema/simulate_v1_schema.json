@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AquaSentinel simulate_{dam_id}_v1.json contract",
+  "type": "object",
+  "required": ["contract_version", "status", "dam_selected", "data_source", "grid_metadata", "villages", "shelters", "roads_geojson", "flood_timeseries"],
+  "properties": {
+    "contract_version": { "type": "string", "const": "1.0.0" },
+    "status": { "type": "string", "enum": ["success"] },
+    "dam_selected": { "type": "string" },
+    "data_source": { "type": "string" },
+    "grid_metadata": {
+      "type": "object",
+      "required": ["rows", "cols", "cell_size_m", "bbox", "crs", "breach_cell"],
+      "properties": {
+        "rows": { "type": "integer", "minimum": 1 },
+        "cols": { "type": "integer", "minimum": 1 },
+        "cell_size_m": { "type": "number", "exclusiveMinimum": 0 },
+        "bbox": {
+          "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4,
+          "description": "[south, west, north, east]"
+        },
+        "crs": { "type": "string" },
+        "breach_cell": {
+          "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2
+        }
+      }
+    },
+    "villages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "lat", "lon", "population"],
+        "properties": {
+          "name": { "type": "string" },
+          "lat": { "type": "number" },
+          "lon": { "type": "number" },
+          "population": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "shelters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "lat", "lon"],
+        "properties": {
+          "name": { "type": "string" },
+          "lat": { "type": "number" },
+          "lon": { "type": "number" },
+          "facility_type": { "type": "string" }
+        }
+      }
+    },
+    "roads_geojson": { "type": "object", "description": "Standard GeoJSON FeatureCollection of LineStrings" },
+    "flood_timeseries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["timestep_min", "bounds", "max_depth_m", "grid_stride", "depth_grid", "velocity_grid"],
+        "properties": {
+          "timestep_min": { "type": "integer", "minimum": 0 },
+          "bounds": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "max_depth_m": { "type": "number", "minimum": 0 },
+          "grid_stride": { "type": "integer", "minimum": 1 },
+          "depth_grid": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } },
+          "velocity_grid": { "type": "array", "items": { "type": "array", "items": { "type": "number" } } }
+        }
+      }
+    },
+    "wind": {
+      "type": "object",
+      "description": "Optional -- present once D1-B wires fetch_wind.py's payload through. See wind_{dam_id}_v1.json contract in fetch_wind.py.",
+      "properties": {
+        "wind_mode": { "type": "string", "enum": ["none", "uniform"] },
+        "U_wx": { "type": "number" },
+        "U_wy": { "type": "number" }
+      }
+    },
+    "breach_params": {
+      "type": "object",
+      "description": "Optional -- present once D1-B wires breach_params.py's multi-segment output through. See breach_params_{dam_id}_v1.json contract in breach_params.py."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_comment": "Central config per ALL_LIST_OF_FORMULAS_TO_BE_USED.docx section Q: 'store all configurable constants (g, rho, Cd, thresholds, weights) in a JSON config, not inlined in code.' D1-B/Domain-2 code should read from here rather than hardcoding these.",
+
+  "physics": {
+    "g": 9.81,
+    "rho_water": 1000.0,
+    "rho_air": 1.225,
+    "cd_wind": 1.3e-3,
+    "h_min": 1e-3,
+    "cfl": 0.4,
+    "dt_max_s": 2.0,
+    "dx_default_m": 30.0,
+    "n_source_default": "lulc",
+    "n_global_fallback": 0.035,
+    "wind_mode_default": "none"
+  },
+
+  "breach": {
+    "default_dam_type": "overtopping",
+    "cd_orifice": 0.6,
+    "_froehlich_note": "PLACEHOLDER coefficients -- see the coefficient warning in breach_params.py. Fill these in once the team's Froehlich (2008) reference table is confirmed, then breach_params.py will pick them up automatically.",
+    "froehlich": {
+      "overtopping": { "Cb": 1.0, "beta": 0.19, "Cf": 0.0179 },
+      "piping":      { "Cb": 1.4, "beta": 0.19, "Cf": 0.0179 }
+    }
+  },
+
+  "routing_thresholds": {
+    "depth_threshold_block_m": 0.15,
+    "velocity_threshold_block_mps": 0.5,
+    "edge_sample_points": 4
+  },
+
+  "cri_weights": {
+    "_comment": "CRI = clamp(w1*depth_norm + w2*time_norm + w3*population_norm + w4*vulnerability_norm + w5*isolation_flag, 0, 1). Weights must sum to 1.0. Tune with stakeholders (Domain-2, Person 5).",
+    "w1_depth": 0.35,
+    "w2_time": 0.25,
+    "w3_population": 0.20,
+    "w4_vulnerability": 0.15,
+    "w5_isolation": 0.05,
+    "depth_scale_m": 5.0,
+    "time_scale_min": 60.0,
+    "population_scale": 10000
+  },
+
+  "sim_options_default": {
+    "target_minutes": [0, 15, 30],
+    "transport_stride": 8
+  },
+
+  "contract_version": "1.0.0"
+}

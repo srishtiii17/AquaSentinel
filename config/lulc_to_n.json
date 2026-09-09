@@ -1,0 +1,21 @@
+{
+  "_comment": "ESA WorldCover 10m v200 (2021) class codes -> Manning's roughness n. Ranges per ALL_LIST_OF_FORMULAS_TO_BE_USED.docx section K / sih2.docx fix #2. Values below are the midpoint of each documented range -- tune per-dam if you have local calibration data.",
+  "_source": "https://esa-worldcover.org/  (11-class LCCS scheme, v200 2021)",
+  "classes": {
+    "10": { "label": "Tree cover / forest",        "n": 0.100 },
+    "20": { "label": "Shrubland",                  "n": 0.060 },
+    "30": { "label": "Grassland",                  "n": 0.040 },
+    "40": { "label": "Cropland",                   "n": 0.050 },
+    "50": { "label": "Built-up (urban)",           "n": 0.100 },
+    "60": { "label": "Bare / sparse vegetation",   "n": 0.030 },
+    "70": { "label": "Snow and ice",                "n": 0.030 },
+    "80": { "label": "Permanent water bodies",      "n": 0.022 },
+    "90": { "label": "Herbaceous wetland",          "n": 0.060 },
+    "95": { "label": "Mangroves",                   "n": 0.100 },
+    "100": { "label": "Moss and lichen",            "n": 0.030 }
+  },
+  "default_n": 0.035,
+  "river_channel_override_n": 0.022,
+  "dense_urban_override_n": 0.110,
+  "_override_note": "river_mask.npy / building_mask.npy (from rasterize_masks.py) are applied AFTER the LULC lookup, so actual river channels and dense building footprints get these override values even if the underlying 10m LULC pixel was misclassified -- this is the 'active river channel gets lower n' and 'dense urban gets higher n' behavior sih2.docx fix #2 asks for."
+}

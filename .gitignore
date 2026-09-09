@@ -1,2 +1,18 @@
-﻿​.env
-​.env
+﻿# secrets
+.env
+
+# python
+__pycache__/
+*.pyc
+
+# generated/regenerated debug + demo output -- never source, causes noisy
+# merge conflicts if committed since every teammate's run produces a
+# different byte-for-byte file
+dem_cache_*.tif
+response.json
+domain2_output*.json
+cache/
+
+# D1-A pipeline outputs (large binaries / regenerable) -- keep only the
+# curated datasets/{dam_id}/ fallback data in git, not scratch outputs
+outputs/
