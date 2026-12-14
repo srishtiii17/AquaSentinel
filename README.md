@@ -4,7 +4,6 @@
 
 AquaSentinel is a rapid dam-break flood inundation tool built to support evacuation planning. It is Team Pineapples' project for **Smart India Hackathon 2026** (problem statement SIH26161, NTRO, Disaster Management theme, Software category).
 
-*Research prototype: not for real emergency decisions. See [Current limitations](#current-limitations).*
 
 ---
 
